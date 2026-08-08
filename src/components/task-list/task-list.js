@@ -28,6 +28,11 @@ TaskList.defaultProps = {
   handleEditTask: () => {},
 };
 TaskList.propTypes = {
+  taskData: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.string.isRequired,
+    }),
+  ).isRequired,
   onDeleted: PropTypes.func,
   onToggleDone: PropTypes.func,
   onEdit: PropTypes.func,
