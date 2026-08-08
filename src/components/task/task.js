@@ -1,7 +1,24 @@
 import React, { Component } from 'react';
 import { formatDistanceToNow } from 'date-fns';
+import PropTypes from 'prop-types';
 
 export default class Task extends Component {
+  static defaultProps = {
+    updateInterval: 1000,
+  };
+
+  static propTypes = {
+    completed: PropTypes.bool.isRequired,
+    editing: PropTypes.bool.isRequired,
+    handleEditTask: PropTypes.func.isRequired,
+    id: PropTypes.string.isRequired,
+    label: PropTypes.string.isRequired,
+    onDeleted: PropTypes.func.isRequired,
+    onEdit: PropTypes.func.isRequired,
+    onToggleDone: PropTypes.func.isRequired,
+    updateInterval: PropTypes.number,
+  };
+
   state = {
     label: this.props.label,
     dateCreate: new Date(),
@@ -38,26 +55,19 @@ export default class Task extends Component {
     let { onDeleted, completed, onToggleDone, editing, onEdit } = this.props;
     const textTime = `created ${this.state.currentTime} ago`;
     let { label } = this.state;
-    let taskClassNames = '';
-    if (completed) {
-      taskClassNames = ' completed';
-    }
-
-    if (editing) {
-      taskClassNames = 'editing';
-    }
+    const taskClassNames = [completed && 'completed', editing && 'editing'].filter(Boolean).join(' ');
 
   
       return (
         <li className={taskClassNames}>
           <div className="view">
-            <input type="checkbox" className="toggle" checked={taskClassNames === ' completed'} onChange={onToggleDone} />
+            <input type="checkbox" className="toggle" checked={completed} onChange={onToggleDone} />
             <label>
               <span className="description">{label}</span>
               <span className="created">{textTime}</span>
             </label>
-            <button className="icon icon-edit" onClick={onEdit}></button>
-            <button className="icon icon-destroy" onClick={onDeleted}></button>
+            <button type="button" className="icon icon-edit" aria-label="Edit task" onClick={onEdit}></button>
+            <button type="button" className="icon icon-destroy" aria-label="Delete task" onClick={onDeleted}></button>
           </div>
           {editing && (
             <form onSubmit={this.onEditSubmit}>

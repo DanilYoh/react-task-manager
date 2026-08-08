@@ -1,6 +1,12 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 
 export default class TasksFilter extends React.Component {
+  static propTypes = {
+    filter: PropTypes.string.isRequired,
+    onFilterChange: PropTypes.func.isRequired,
+  };
+
   buttons = [
     { name: 'all', label: 'All' },
     { name: 'active', label: 'Active' },
@@ -14,7 +20,7 @@ export default class TasksFilter extends React.Component {
       const btnClass = isActive ? 'selected' : null;
       return (
         <li key={name}>
-          <button className={`${btnClass}`} mode={name} onClick={() => onFilterChange(name)}>
+          <button type="button" className={`${btnClass}`} aria-pressed={isActive} onClick={() => onFilterChange(name)}>
             {label}
           </button>
         </li>

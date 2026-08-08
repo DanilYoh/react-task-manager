@@ -5,69 +5,6 @@ import TaskList from '../task-list';
 import Footer from '../footer';
 
 export default class App extends Component {
-
-  // deleteTask = (id) => {
-  //   this.setState(({ taskData }) => {
-  //     const idx = taskData.findIndex((e) => e.id === id);
-  //     const newArr = [...taskData.slice(0, idx), ...taskData.slice(idx + 1)];
-
-  //     return {
-  //       taskData: newArr,
-  //     };
-  //   });
-  // };
-
-  // onToggleDone = (id) => {
-  //   this.setState(({ taskData }) => {
-  //     const idx = taskData.findIndex((e) => e.id === id);
-  //     const oldItem = taskData[idx];
-  //     const newItem = { ...oldItem, active: !oldItem.active };
-  //     const newArr = [...taskData.slice(0, idx), newItem, ...taskData.slice(idx + 1)];
-  //     return {
-  //       taskData: newArr,
-  //     };
-  //   });
-  // };
-
-  // onClearCompleted = () => {
-  //   this.setState(({ taskData }) => {
-  //     const newArr = taskData.filter((task) => {
-  //       return task.active;
-  //     });
-  //     return {
-  //       taskData: newArr,
-  //     };
-  //   });
-  // };
-
-  // onEdit = (id) => {
-  //   this.setState(({ taskData }) => {
-  //     const idx = taskData.findIndex((e) => e.id === id);
-  //     const oldItem = taskData[idx];
-  //     const newItem = { ...oldItem, edit: !oldItem.edit };
-  //     const newArr = [...taskData.slice(0, idx), newItem, ...taskData.slice(idx + 1)];
-  //     return {
-  //       taskData: newArr,
-  //     };
-  //   });
-  // };
-
-  // handleEditTask = (id, text) => {
-  //   this.setState(({ taskData }) => {
-  //     const idx = taskData.findIndex((e) => e.id === id);
-  //     const oldItem = taskData[idx];
-  //     const newItem = { ...oldItem, label: text, edit: false };
-  //     const newArr = [...taskData.slice(0, idx), newItem, ...taskData.slice(idx + 1)];
-  //     return {
-  //       taskData: newArr,
-  //     };
-  //   });
-  // };
-
-  // onFilterChange = (filter) => {
-  //   this.setState({ filter });
-  // };
-
   state = {
     taskData: [
       this.createTaskItem('Сompleted task'),
@@ -79,8 +16,8 @@ export default class App extends Component {
 
   createTaskItem(label) {
     return {
-      label: label,
-      id: Math.floor(Math.random() * 1000000),
+      label,
+      id: crypto.randomUUID(),
       completed: false,
       active: true,
       editing: false,
@@ -114,15 +51,10 @@ export default class App extends Component {
 
   handleEditTask = (id, text) => {
     this.setState(({ taskData }) => {
-      const newArr = taskData.map((el, i) => {
-        if (el.id === id) {
-          el.label = text;
-          el.editing = !taskData[i].editing;
-        }
-        return el;
-      });
       return {
-        taskData: newArr,
+        taskData: taskData.map((task) =>
+          task.id === id ? { ...task, label: text, editing: false } : task,
+        ),
       };
     });
   };
@@ -135,14 +67,10 @@ export default class App extends Component {
 
   toggleProperty = (id, propName) => {
     this.setState(({ taskData }) => {
-      const newArr = taskData.map((el, i) => {
-        if (el.id === id) {
-          el[propName] = !taskData[i][propName];
-        }
-        return el;
-      });
       return {
-        taskData: newArr,
+        taskData: taskData.map((task) =>
+          task.id === id ? { ...task, [propName]: !task[propName] } : task,
+        ),
       };
     });
   };
@@ -167,7 +95,7 @@ export default class App extends Component {
   };
 
   render() {
-    const taskCount = this.state.taskData.filter((e) => e.completed).length;
+    const taskCount = this.state.taskData.filter((task) => !task.completed).length;
     const { taskData, filter } = this.state;
     const visibleTasks = this.filter(taskData, filter);
     return (
