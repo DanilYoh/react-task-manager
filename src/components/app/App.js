@@ -7,7 +7,7 @@ import Footer from '../footer';
 export default class App extends Component {
   state = {
     taskData: [
-      this.createTaskItem('Сompleted task'),
+      this.createTaskItem('Completed task'),
       this.createTaskItem('Editing task'),
       this.createTaskItem('Active task'),
     ],
